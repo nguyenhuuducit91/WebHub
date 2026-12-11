@@ -1,0 +1,11 @@
+import{a as e,i as t,n}from"./search-client.BQkfG5SF.js";import{i as r,n as i,t as a}from"./client-i18n.CfbkU3n8.js";var o=new URLSearchParams(location.search).get(`q`)?.trim()??``,s=e=>document.querySelector(e),c=document.querySelector(`#site-search`);c&&(c.value=o),o?(document.title=`${i(a().resultsFor,{q:o})} | WebHub`,s(`[data-title]`).innerHTML=i(a().resultsFor,{q:n(o)}),s(`[data-count]`).textContent=a().searching,e(o,100).then(({hits:e,categories:o})=>{s(`[data-count]`).textContent=i(a().matchCount,{n:e.length}),s(`[data-cats]`).innerHTML=o.map(e=>`<a href="${r(`category`,e.slug)}" class="rounded-full border border-line bg-white px-3 py-1.5 text-[13.5px] font-semibold hover:border-brand-200">${i(a().categoryChip,{name:n(e.name),n:e.count})}</a>`).join(``),s(`[data-results]`).innerHTML=e.map(e=>`
+        <article class="card group relative flex min-w-0 items-start gap-3 p-3.5 hover:border-brand-200">
+          ${t(e,36)}
+          <div class="min-w-0 flex-1">
+            <h2 class="text-[15px] font-bold"><a href="${n(e.url)}" target="_blank" rel="noopener" class="after:absolute after:inset-0 group-hover:text-brand-700">${n(e.name)}</a></h2>
+            <p class="truncate text-[12.5px] text-ink-faint">${n(e.domain)} · ${n(e.categoryNames)}</p>
+          </div>
+          <a href="${r(`website`,encodeURIComponent(e.slug??e.id))}" class="relative z-10 inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-ink-faint hover:bg-brand-50 hover:text-brand-700" title="${i(a().infoAbout,{name:n(e.name)})}" aria-label="${i(a().infoAbout,{name:n(e.name)})}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </a>
+        </article>`).join(``),s(`[data-empty]`).classList.toggle(`hidden`,e.length>0||o.length>0)}).catch(()=>{s(`[data-count]`).textContent=a().searchFailed})):s(`[data-count]`).textContent=a().typeKeyword;
